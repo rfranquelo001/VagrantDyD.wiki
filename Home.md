@@ -1,5 +1,48 @@
 Diseño y despliegue de infraestructuras y servicios telemáticos
 # Ejercicio Vagrant
-## Introducción
-El objetivo de esta práctica es aprender a desplegar servicios usando máquinas virtuales. Para ello, utilizaremos Vagrant. El caso a implementar plantea la creación de los servicios de la empresa akme.eus. Esta empresa constará de cuatro departamentos: Calidad, Desarrollo, Servicios Externos y Recursos Internos. Por lo tanto, se desplegarán servicios web para los departamentos de Desarrollo, Calidad y Recursos Externos. 
-## Servidores de Calidad, Desarrollo y Servicios externos
+## 1. Introducción
+El objetivo de esta práctica es aprender a desplegar servicios usando máquinas virtuales. Para ello, utilizaremos la herramienta Vagrant. El caso a implementar plantea la creación de los servicios de la empresa akme.eus. Esta empresa constará de cuatro departamentos: Calidad, Desarrollo, Servicios Externos y Recursos Internos. Por lo tanto, se desplegarán servicios web para los departamentos de Desarrollo, Calidad y Recursos Externos y, por otro lado, se desplegarán los servicios internos de DNS y git.
+Para el despliegue emplearemos el sofware Vagrant junto con VirtualBox. Mediante el Vagrantfile podremos desplegar todos los servicios necesarios de forma automática ya que, este archivo es el encargado de describir las máquinas virtuales necesarias para el proyecto, así como la forma de configurar y aprovisionar las máquinas.
+
+## 2. Primeros pasos
+En primer lugar, instalaremos Vagrant y crearemos la máquina virtual. En este caso, hemos instalado Vagrant en Windows. Para crear la máquina hemos ejecutado el comando `vagrant init debian/bullseyed64`. A continuación, para arrancar la máquina hemos ejecutado `vagrant up`. Una vez se ha instalado y verificado el correcto funcionamiento de Vagrant, hemos decidido las direcciones IP de las máquinas, asignando las siguientes direcciones:
+
+<table>
+<tr><th>Máquina</th><th>Dir IP</th>
+<tr><td>Calidad</td><td>192.168.33.10</td>
+</tr>
+<tr><td>Desarrollo</td><td>192.168.33.20</td>
+</tr>
+<tr><td>ServiciosExternos</td><td>192.168.33.30</td>
+</tr>
+</tr>
+<tr><td>DNS</td><td>192.168.33.40</td>
+</tr>
+</tr>
+<tr><td>Repositorios</td><td>192.168.33.50</td>
+</tr>
+</table>
+El siguiente paso será editar el Vagrantfile para configurar las máquinas. Hemos decidido utilizar un solo Vagrantfile para configurar todos los servicios.[1]
+
+## 3. Servidores de Calidad, Desarrollo y Servicios externos
+Estos tres servidores son máquinas con SO Debian que contienen un servidor Apache que gestiona una página Wordpress. Además, para poder instalar Wordpress es necesario instalar una base de datos MySQL. La instalación de Apache, MySQL y Wordpress se automatiza y los ficheros de configuración obtenidos se copiarán en las ubicaciones pertinentes de las VM.
+Los ficheros de configuración que se obtienen serán:
+
+<table>
+<tr><td>wordpress.config</td><td>fichero de configuración de Wordpress donde se indican datos como el nombre del servidor [2]</td>
+</tr>
+<tr><td>wp-config.php</td><td>fichero que indica la configuración del sitio de Wordpress específico [2]</td>
+</tr>
+<tr><td>wp.sql</td><td>contiene las sentencias para la creación de la base de datos (wordpressBBDD)</td>
+</tr>
+</table>
+
+## 4. Servidor git
+
+## 5. Servidor DNS
+
+## 5. Referencias
+[1]. https://desarrollowebtutorial.com/vagrant-multiples-maquinas-virtuales-y-multiples-carpetas-sincronizadas/
+
+[2]. https://www.donwordpress.com/blog/hosting/guia-instalar-wordpress-linux#Preparar_base_de_datos_para_WordPress
+     https://www.folkstalk.com/2022/09/apache-wordpress-config-file-with-code-examples.html
