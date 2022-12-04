@@ -38,6 +38,19 @@ Los ficheros de configuración que se obtienen serán:
 </table>
 
 ## 4. Servidor git
+Dentro del servidor de Git encontraremos un repositorio para cada departamento: "dev" para desarrollo, "prod" para recursos externos y "test" para calidad. 
+La instalación y configuración del servidor se realiza mediante el archivo "git-server-setup.sh" [3]. La dirección ip del servidor git es 192.168.33.50. Primero, se instala git, se crean los usuarios, los directorios para los archivos ssh y el archivo de claves autorizadas para loggearse mediante ssh. Además, se definen diferentes permisos para cada uno de los usuarios y finalmente, se crean los repositorios.
+
+<table>
+<tr><th>Repositorio</th><th>Departamento</th><th>Usuario</th><th>Permisos</th>
+<tr><td>dev</td><td>Desarrollo</td><td>u_d1</td><td>push u_d1</td>
+</tr>
+<tr><td>test</td><td>Calidad</td><td>u_q1</td><td>push u_q1</td>
+</tr>
+<tr><td>prod</td><td>Servicios Externos</td><td>u_es1</td><td>push u_es1</td>
+</tr>
+</table>
+
 
 ## 5. Servidor DNS
 
@@ -46,3 +59,5 @@ Los ficheros de configuración que se obtienen serán:
 
 [2]. https://www.donwordpress.com/blog/hosting/guia-instalar-wordpress-linux#Preparar_base_de_datos_para_WordPress
      https://www.folkstalk.com/2022/09/apache-wordpress-config-file-with-code-examples.html
+
+[3]. https://www.andrewhoog.com/post/howto-setup-a-private-git-server-on-ubuntu-18.04/
