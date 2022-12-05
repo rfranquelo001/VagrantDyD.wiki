@@ -5,7 +5,7 @@ El objetivo de esta práctica es aprender a desplegar servicios usando máquinas
 Para el despliegue emplearemos el sofware Vagrant junto con VirtualBox. Mediante el Vagrantfile podremos desplegar todos los servicios necesarios de forma automática ya que, este archivo es el encargado de describir las máquinas virtuales necesarias para el proyecto, así como la forma de configurar y aprovisionar las máquinas.
 
 ## 2. Primeros pasos
-En primer lugar, instalaremos Vagrant y crearemos la máquina virtual. En este caso, hemos instalado Vagrant en Windows. Para crear la máquina hemos ejecutado el comando `vagrant init debian/bullseyed64`. A continuación, para arrancar la máquina hemos ejecutado `vagrant up`. Una vez se ha instalado y verificado el correcto funcionamiento de Vagrant, hemos decidido las direcciones IP de las máquinas, asignando las siguientes direcciones:
+En primer lugar, instalaremos Vagrant y crearemos la máquina virtual. En este caso, hemos instalado Vagrant en Windows. Para crear la máquina hemos ejecutado el comando `vagrant init debian/contrib-jessie64`. A continuación, para arrancar la máquina hemos ejecutado `vagrant up`. Una vez se ha instalado y verificado el correcto funcionamiento de Vagrant, hemos decidido las direcciones IP de las máquinas, asignando las siguientes direcciones:
 
 <table>
 <tr><th>Máquina</th><th>Dir IP</th>
