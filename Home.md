@@ -54,7 +54,10 @@ La instalación y configuración del servidor se realiza mediante el archivo "gi
 
 ## 5. Servidor DNS
 Probando a ver si se editar esto
-## 5. Referencias
+
+## 6. Organización del trabajo
+
+## 7. Referencias
 [1]. https://desarrollowebtutorial.com/vagrant-multiples-maquinas-virtuales-y-multiples-carpetas-sincronizadas/
 
 [2]. https://www.donwordpress.com/blog/hosting/guia-instalar-wordpress-linux#Preparar_base_de_datos_para_WordPress
