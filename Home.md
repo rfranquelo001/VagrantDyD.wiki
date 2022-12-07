@@ -53,7 +53,7 @@ La instalación y configuración del servidor se realiza mediante el archivo "gi
 
 
 ## 5. Servidor DNS
-
+Probando a ver si se editar esto
 ## 5. Referencias
 [1]. https://desarrollowebtutorial.com/vagrant-multiples-maquinas-virtuales-y-multiples-carpetas-sincronizadas/
 
