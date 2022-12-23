@@ -29,7 +29,7 @@ Estos tres servidores son máquinas con SO Debian que contienen un servidor Apac
 Los ficheros de configuración que se obtienen serán:
 
 <table>
-<tr><td>wordpress.config</td><td>fichero de configuración de Wordpress donde se indican datos como el nombre del servidor [2]</td>
+<tr><td>wordpress.conf</td><td>fichero de configuración de Wordpress donde se indican datos como el nombre del servidor [2]</td>
 </tr>
 <tr><td>wp-config.php</td><td>fichero que indica la configuración del sitio de Wordpress específico [2]</td>
 </tr>
@@ -53,9 +53,38 @@ La instalación y configuración del servidor se realiza mediante el archivo "gi
 
 
 ## 5. Servidor DNS
-Probando a ver si se editar esto
+El servidor DNS se encargará de la traducción entre direcciones IP y nombres de dominio de forma que sea posible acceder a las páginas Wordpress configuradas anteriormente.  
+Se instalará en una máquina Debian y como servidor se utilizará Bind9. Las asignaciones de nombres de dominio a dirección IP serán las siguientes:
+
+<table>
+<tr><th>Dominio</th><th>Dirección IP</th>
+</tr>
+<tr><td>test.akme.eus</td><td>192.168.33.10</td>
+</tr>
+<tr><td>dev.akme.eus</td><td>192.168.33.20</td>
+</tr>
+<tr><td>www.akme.eus</td><td>192.168.33.30</td>
+</tr>
+</table>
+
+Para configurar correctamente el servidor DNS será necesario modificar los siguientes archivos: named.conf.options, named.conf.local, db.akme.eus y db.192.168.33.
+
+En primer lugar, en named.conf.options, que se encuentra en el directorio /etc/bind9, se configuran las opciones del servidor DNS. Se crea una Access Control List (ACL) donde se indican una serie de direcciones IP “fiables” (trusted) que definen desde qué equipos se permiten las consultas DNS. Por tanto, las direcciones IP corresponden con las de los servidores web de los departamentos de Calidad, Desarrollo y Recursos Externos. Además, se añadirá la dirección IP 192,168.33.60  que corresponde al cliente utilizado para comprobar que el servicio funciona correctamente. Por otro lado, también se ha habilitado la opción de realizar consultas recursivas (“recursion yes”).
+
+El fichero named.conf.local (/etc/bind9) sirve para definir las zonas DNS. Por tanto, se ha definido la zona akme.eus y una zona para permitir las consultas inversas, es decir, traducción de dirección IP a dominio.
+Después, en el fichero db.akme.eus se indica tanto la dirección IP del nameserver (192.168.33.40) como las correspondencias entre dirección IP y nombre de dominio de la zona akme.eus. 
+
+Por último, el fichero db.192.168.33 define tanto el nombre de dominio del nameserver (dns.akme.eus) como las correspondencias entre direcciones IP y nombres de dominio de la zona inversa. 
+Antes de probar el servicio se deben realizar dos configuraciones más en el sistema nativo. Será necesario asignarle la dirección 192.168.33.60 al interfaz entre el sistema nativo y VirtualBox y, en la configuración DNS del sistema nativo, se configura el nameserver añadiendo la dirección 192.168.33.40 como dirección del servidor. 
+
+Finalmente, se comprueba el servicio consultando en un navegador los dominios web y accediendo a los mismos.
 
 ## 6. Organización del trabajo
+Para organizar la práctica y realizar las tareas de forma organizada se ha implementado el método Kanban. Este método permite visualizar el trabajo sobre un tablero, maximizar la eficiencia y mejorar en la realización de cada una de las tareas que componen el trabajo.
+Github proporciona la herramienta Github Project, a la que tienen acceso todos los miembros que forman parte del equipo de trabajo. Por tanto, se ha creado un tablero con tres apartados:
+* “To Do”: para las tareas pendientes, que aún no han comenzado
+* “Doing”: para las tareas en curso
+* “Done”: para las tareas que ya han finalizado 
 
 ## 7. Referencias
 [1]. https://desarrollowebtutorial.com/vagrant-multiples-maquinas-virtuales-y-multiples-carpetas-sincronizadas/
